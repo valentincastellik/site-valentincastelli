@@ -1,0 +1,38 @@
+:root {
+  --encre: #1c1f24;
+  --gris: #5b6270;
+  --fond: #fbfaf7;
+  --ligne: #e4e1da;
+  --accent: #1f5f8b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--encre);
+  background: var(--fond);
+  line-height: 1.6;
+  font-size: 18px;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.top { border-bottom: 1px solid var(--ligne); background: var(--fond); position: sticky; top: 0; }
+.nav { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+.logo { font-weight: bold; text-decoration: none; color: var(--encre); }
+nav a { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 15px; color: var(--gris); text-decoration: none; margin-left: 20px; }
+nav a:hover { color: var(--accent); }
+section { padding-top: 64px; }
+.hero { padding-top: 96px; }
+.lieu { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+h1 { font-size: 38px; line-height: 1.25; font-weight: normal; margin: 0 0 24px; }
+.sous { color: var(--gris); max-width: 640px; }
+.bouton { display: inline-block; margin-top: 16px; padding: 12px 22px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 4px; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 15px; }
+h2 { font-size: 26px; font-weight: normal; border-bottom: 1px solid var(--ligne); padding-bottom: 8px; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+.carte { border: 1px solid var(--ligne); border-radius: 6px; padding: 20px 22px; background: #fff; }
+.carte h3 { margin: 0 0 8px; font-size: 19px; color: var(--accent); }
+.carte p { margin: 0; color: var(--gris); font-size: 16px; }
+.liste { padding-left: 20px; }
+.provisoire { color: #a0522d; font-style: italic; }
+.contact a { color: var(--accent); }
+.pied { margin-top: 80px; padding-top: 24px; padding-bottom: 40px; border-top: 1px solid var(--ligne); color: var(--gris); font-size: 14px; }
+@media (max-width: 600px) { h1 { font-size: 28px; } nav a { margin-left: 0; margin-right: 14px; } }
