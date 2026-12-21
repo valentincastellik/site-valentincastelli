@@ -221,3 +221,16 @@ nav a[aria-current="page"] { color: var(--ivoire); border-bottom: 2px solid var(
 .skill p { margin: 0 0 14px; font-size: 15px; color: var(--gris); flex: 1; }
 .telecharger { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 600; color: var(--c); text-decoration: none; }
 .telecharger:hover { text-decoration: underline; }
+
+/* Couleurs de cartes supplémentaires */
+.acajou { --c: #7a3b2e; }
+.brun { --c: var(--brun); }
+
+/* Portrait dans le bandeau d'accueil */
+.hero-grille { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
+.portrait { margin: 0; }
+.portrait img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 4px solid var(--moutarde); box-shadow: 0 0 0 10px rgba(201,150,43,.15); display: block; }
+@media (max-width: 860px) {
+  .hero-grille { grid-template-columns: 1fr; gap: 36px; }
+  .portrait { order: -1; width: 160px; }
+}
