@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peu d'équipes R&amp;D utilisent l'IA, et souvent avec le mauvais modèle · Valentin Castelli</title>
+  <meta name="description" content="« On prend quelle IA ? » Dans la plupart des équipes R&amp;D, personne ne se pose vraiment cette question. L&#x27;IA y sert peu, ou au petit bonheur : un ingénieur colle un bout de code dans un chatbot grand…">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="logo" href="../index.html">Valentin Castelli</a>
+      <nav>
+        <a href="../articles.html" aria-current="page">Articles</a>
+        <a href="../cours.html">Cours</a>
+        <a href="../ressources.html">Ressources</a>
+        <a href="../parcours.html">Parcours</a>
+        <a class="nav-contact" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sombre entete-page">
+      <div class="wrap">
+        <p class="badge">Article · <time datetime="2026-12-03">3 décembre 2026</time></p>
+        <h1 class="titre-article">Peu d'équipes R&amp;D utilisent l'IA, et souvent avec le mauvais modèle</h1>
+        <a class="retour" href="../articles.html">Tous les articles</a>
+      </div>
+    </section>
+
+    <section class="clair">
+      <div class="wrap article">
+<p>« On prend quelle IA ? » Dans la plupart des équipes R&amp;D, personne ne se pose vraiment cette question. L'IA y sert peu, ou au petit bonheur : un ingénieur colle un bout de code dans un chatbot grand public, une cheffe de projet fait résumer un cahier des charges sur son compte personnel. Le modèle est choisi par défaut, souvent à contresens, le plus gros pour trier des fichiers et rien du tout pour la recherche. La bonne grille de choix se trouve pourtant dans un texte de l'OCDE vieux de plus de soixante ans, le Manuel de Frascati, bien plus que dans les classements de modèles publiés chaque semaine.</p>
+<h2>Trois façons de faire de la R&amp;D</h2>
+<p>Le Manuel de Frascati découpe la R&amp;D selon la nature de l'incertitude. La recherche fondamentale produit des connaissances nouvelles sans application en vue. La recherche appliquée vise un but pratique et bute sur une inconnue scientifique.</p>
+<p>Le développement expérimental part de connaissances qui existent déjà. Il s'en sert pour créer ou améliorer un produit ou un procédé, et l'incertitude porte sur la façon d'assembler ces connaissances.</p>
+<p>Le CIR s'appuie sur ces définitions. Et dans la plupart des entreprises, le gros des travaux relève du troisième étage. Adapter un algorithme connu à des données métier sales. Fiabiliser un capteur en conditions réelles. Diviser par deux le temps de calcul d'un modèle de prévision. Faire passer une architecture logicielle à dix fois plus d'utilisateurs. Personne ne repousse la frontière du savoir. On l'applique à un cas où il résiste.</p>
+<h2>Recherche fondamentale et appliquée : il faut le meilleur modèle disponible</h2>
+<p>Ici l'IA travaille au bord de ce qu'on sait. Les chercheurs s'en servent pourtant moins que les autres, faute de licence ou par méfiance envers des réponses qu'ils ne savent pas encore vérifier. Lire deux cents articles et repérer les deux résultats qui se contredisent. Formuler une hypothèse qu'aucun papier ne propose. Écrire puis déboguer une simulation numérique, vérifier une démonstration.</p>
+<p>Ces tâches demandent un raisonnement long, une culture scientifique large et un contexte de plusieurs centaines de pages tenu sans perte. Les petits modèles décrochent sur les raisonnements à nombreuses étapes : une erreur à la troisième contamine la douzième, et le modèle ne la voit pas. Les modèles frontières (les plus gros modèles d'Anthropic, d'OpenAI, de Google ou de DeepSeek) se trompent aussi, mais moins souvent, et ils savent mieux le dire.</p>
+<p>Le prix fait hésiter. Il pèse peu face au coût complet d'un chercheur. Si l'outil fait gagner une journée par mois à un docteur, l'abonnement est remboursé plusieurs fois.</p>
+<p>La confidentialité est la vraie question. Les offres entreprise de ces fournisseurs prévoient en général que les données ne servent pas à entraîner les modèles. À lire contrat par contrat, avec la DSI et le juriste, avant d'y verser un brevet pas encore déposé.</p>
+<h2>Développement expérimental : un petit modèle, parfois sur le poste</h2>
+<p>Au troisième étage, les tâches sont plus étroites et elles reviennent tous les jours. Classer des rapports d'essais. Extraire des valeurs de fiches techniques fournisseurs. Résumer les comptes rendus de tests. Générer du code dans un périmètre connu, interroger la documentation interne. Dans beaucoup de bureaux d'études, ce travail se fait encore à la main. Ou il part dans un outil en ligne gratuit, données de l'entreprise comprises.</p>
+<p>Un modèle de 4 à 12 milliards de paramètres fait ce travail correctement, surtout une fois ajusté sur les données de l'entreprise. Google publie Gemma 3 en versions de 1, 4, 12 et 27 milliards de paramètres, et sa version Gemma 4 12B, sortie en juin 2026, tourne sur une machine équipée de 16 Go de mémoire. Alibaba a sorti Qwen3.6 en avril 2026, qui se lance en une ligne de commande avec Ollama. Un portable de 16 Go fait tourner un modèle de 7 ou 8 milliards de paramètres compressé.</p>
+<p>Le local change l'équation. Les données ne quittent pas le poste ni le serveur de l'entreprise, ce qui règle la question du secret industriel. Le coût par requête tombe à zéro une fois le matériel payé. Et le modèle ne change pas du jour au lendemain parce qu'un fournisseur a décidé d'en retirer une version.</p>
+<p>Il y a un prix. Quelqu'un doit installer, mettre à jour, mesurer la qualité. Et quand la tâche sort de ce qui était prévu, le petit modèle invente avec le même aplomb que lorsqu'il a raison. Garder un accès à un modèle frontière pour les cas difficiles coûte peu.</p>
+<h2>Une question à poser avant chaque usage</h2>
+<p>Sur quoi porte l'incertitude ? Si c'est la connaissance elle-même, modèle frontière, sans chercher à économiser. Si c'est la mise en œuvre d'un savoir connu, testez d'abord un petit modèle sur une cinquantaine de cas réels tirés de vos projets, comparez au grand, et gardez le petit si l'écart ne change rien au résultat. Pour une équipe qui démarre, un seul usage bien mesuré vaut mieux qu'un abonnement distribué à tout le monde sans règle.</p>
+<p>Beaucoup d'entreprises finiront avec les deux. Un modèle frontière pour la poignée de personnes qui font de la recherche, un modèle local pour le reste de l'équipe technique. Le découpage existe déjà dans leur dossier CIR.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://tech-insider.org/">Gemma 3, tailles disponibles (Tech Insider)</a></li><li><a href="https://pinggy.io/amp/blog/top_5_local_llm_tools_and_models/">Gemma 4 12B et Qwen3.6 (Pinggy)</a></li><li><a href="https://mentorcruise.com/blog/local-llms-2-years-later-what-changed-whats-obsolete-what-to-run-instead-in-2026-821a/">Qwen3.6 via Ollama (MentorCruise)</a></li><li><a href="https://caseproof.github.io/running-llms-locally/">Mémoire vive et taille de modèle (Caseproof)</a></li></ul>
+        <p class="origine">Publié d'abord sur LinkedIn le 3 décembre 2026. <a href="https://www.linkedin.com/pulse/peu-d%C3%A9quipes-rd-utilisent-lia-et-souvent-avec-le-castelli-kerec-r8ibe/">Lire l'original et les commentaires</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="wrap">
+      <p>Valentin Castelli, consultant en innovation, stratégie et IA chez Baker Tilly. Site personnel. Les opinions exprimées ici n'engagent que moi et pas mon employeur.</p>
+    </div>
+  </footer>
+</body>
+</html>

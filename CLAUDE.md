@@ -19,13 +19,21 @@ Valentin est salarié de Baker Tilly. Donc :
 
 ## Fichiers
 
-- `index.html` : page unique en sections (accueil, sujets, parcours, interventions, articles, contact)
-- `style.css` : mise en forme sobre, serif pour le texte, un seul bleu d'accent (#1f5f8b). Pas de charte Baker Tilly.
+Site en HTML pur, plusieurs pages qui partagent le même en-tête et le même pied de page (à recopier à l'identique sur chaque page en cas de changement du menu).
+
+- `index.html` : accueil (accroche, questions de dirigeants, bloc « Le cap », vitrine des dernières nouveautés, contact)
+- `articles.html` : liste des articles, le plus récent en premier. Articles repris de LinkedIn (les articles, pas les posts), une page par article dans `articles/`, avec date et lien vers l'original.
+- `cours.html` : fiches de management de l'innovation, rangées en séries. Une page par fiche dans `cours/` quand elles arrivent.
+- `ressources.html` : artefacts, skills, gabarits créés à titre personnel. Rien qui ait été fait pour Baker Tilly sans accord.
+- `parcours.html` : frise, situation actuelle, enseignement, interventions.
+- `_modeles/article.html` : gabarit d'article à copier dans `articles/`. Le dossier commence par `_`, Jekyll ne le publie pas.
+- `style.css` : palette Automne (Color Me Beautiful) : chocolat, ivoire, sarcelle, moutarde, rouille, olive, camel. Titres en Oswald, texte en Georgia. Pas de charte Baker Tilly.
+- `fonts/oswald-latin.woff2` : police hébergée sur le site, pas chez Google (pas de transfert d'IP vers Google).
 - `CNAME` : contient `valentincastelli.fr`. Ne pas supprimer, sinon le domaine se détache.
 - `README.md`, `.gitignore`, `CLAUDE.md`
-- Les textes provisoires ont la classe CSS `provisoire` (orange, italique). Les retirer quand le vrai texte arrive.
+- Les textes provisoires ont la classe CSS `provisoire` (rouille, italique). Les retirer quand le vrai texte arrive.
 
-Si les articles se multiplient, créer un dossier `articles/` avec une page HTML par article, liée depuis la section Articles.
+Passage éventuel à Jekyll et Markdown plus tard : décision de Valentin, reportée (21 décembre 2026).
 
 ## Façon de travailler
 
