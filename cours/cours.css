@@ -1,0 +1,36 @@
+/* Fiches de cours : styles propres au dossier cours/, en complément de ../style.css */
+.article h2 + ul li, .article h2 + ol li { font-size: 19px; color: inherit; }
+.article h3 { text-transform: none; font-weight: 500; font-size: 22px; margin: 32px 0 8px; }
+.entete-page .chapo { margin: 0 0 6px; }
+.lecon { margin: 32px 0; padding: 20px 24px; background: var(--sarcelle); color: var(--ivoire); border-radius: 10px; }
+.lecon p { margin: 0; font-size: 18px; }
+.lecon p + p { margin-top: 10px; }
+.lecon .etiquette-lecon { font-family: var(--titre); text-transform: uppercase; letter-spacing: .14em; font-size: 13px; color: var(--moutarde); }
+.defile { overflow-x: auto; margin: 28px 0; }
+.tableau { width: 100%; border-collapse: collapse; background: #fffaf2; font-size: 16px; line-height: 1.45; }
+.tableau th, .tableau td { border: 1px solid var(--ligne); padding: 11px 14px; text-align: left; vertical-align: top; }
+.tableau thead th { font-family: var(--titre); font-weight: 500; font-size: 16px; background: var(--brun); color: var(--ivoire); }
+.tableau tbody th { font-family: var(--titre); font-weight: 500; color: var(--rouille); }
+.large { min-width: 620px; }
+.schema { margin: 32px 0; background: #fffaf2; border: 1px solid var(--ligne); border-radius: 10px; padding: 20px; }
+.schema .defile { margin: 0; }
+.schema svg { display: block; width: 100%; min-width: 540px; height: auto; font-family: Georgia, serif; }
+.schema figcaption { margin-top: 12px; font-size: 15px; color: var(--gris); line-height: 1.5; }
+.entonnoir { list-style: none; padding: 0 !important; margin: 0; }
+.entonnoir li { margin: 0 auto 6px; padding: 10px 14px; text-align: center; font-size: 16px !important; color: var(--ivoire) !important; border-radius: 6px; line-height: 1.35; }
+.canevas { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; min-width: 600px; }
+.canevas div { background: var(--ivoire); border: 1px solid var(--ligne); border-radius: 6px; padding: 10px; font-size: 14px; line-height: 1.35; color: var(--gris); min-height: 84px; }
+.canevas strong { display: block; font-family: var(--titre); font-weight: 500; font-size: 15px; color: var(--chocolat); margin-bottom: 4px; }
+.canevas .coeur { background: var(--moutarde); color: var(--chocolat); }
+.sources { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--ligne); }
+.article .sources p { font-size: 15px; color: var(--gris); margin: 0; }
+.suite-cours { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+.article .suite-cours a { display: block; background: #fffaf2; border: 1px solid var(--ligne); border-radius: 10px; padding: 16px 20px; text-decoration: none; color: var(--chocolat); font-family: var(--titre); font-size: 18px; line-height: 1.3; }
+.article .suite-cours a:hover { border-color: var(--moutarde); }
+.suite-cours span { display: block; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 13px; color: var(--rouille); margin-bottom: 4px; }
+.suite-cours .suivante { text-align: right; grid-column: 2; }
+@media (max-width: 600px) {
+  .suite-cours { grid-template-columns: 1fr; }
+  .suite-cours .suivante { grid-column: 1; }
+  .schema { padding: 14px; }
+}

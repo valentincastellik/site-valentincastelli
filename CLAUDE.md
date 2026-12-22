@@ -23,8 +23,9 @@ Site en HTML pur, plusieurs pages qui partagent le même en-tête et le même pi
 
 - `index.html` : accueil (accroche, questions de dirigeants, bloc « Le cap », vitrine des dernières nouveautés, contact)
 - `articles.html` : liste des articles, le plus récent en premier. Articles repris de LinkedIn (les articles, pas les posts), une page par article dans `articles/`, avec date et lien vers l'original.
-- `cours.html` : fiches de management de l'innovation, rangées en séries. Une page par fiche dans `cours/` quand elles arrivent.
+- `cours.html` : fiches de management de l'innovation, rangées en séries. 20 fiches en quatre séries, une page par fiche dans `cours/`, avec leur propre feuille `cours/cours.css` (tableaux, schémas, encadrés). La fiche Decathlon repose sur des sources publiques (reportage Capital, presse), accord de Valentin le 22 décembre 2026 : ne jamais y évoquer une mission.
 - `ressources.html` : artefacts, skills, gabarits créés à titre personnel. Rien qui ait été fait pour Baker Tilly sans accord.
+- `outils/` : six outils musique personnels programmés avec l'IA, une page par outil, présentés dans la section `#artefacts` de `ressources.html`. Chaque outil garde son style propre ; `outils.css` porte le bandeau et le pied communs (classes `vc-`), `polices.css` et `polices/` les polices hébergées sur le site. Vignettes dans `images/outils/`.
 - `parcours.html` : frise, situation actuelle, enseignement, interventions.
 - `_modeles/article.html` : gabarit d'article à copier dans `articles/`. Le dossier commence par `_`, Jekyll ne le publie pas.
 - `style.css` : palette Automne (Color Me Beautiful) : chocolat, ivoire, sarcelle, moutarde, rouille, olive, camel. Titres en Oswald, texte en Georgia. Pas de charte Baker Tilly.

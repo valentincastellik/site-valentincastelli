@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interroger des clients simulés par l'IA · Valentin Castelli</title>
+  <meta name="description" content="Les personas synthétiques en trois étapes : population, profils, questionnaire. Avec les études sur leur fiabilité.">
+  <link rel="stylesheet" href="../style.css?v=20261222b">
+  <link rel="stylesheet" href="cours.css?v=20261222c">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="logo" href="../index.html">Valentin Castelli</a>
+      <nav>
+        <a href="../articles.html">Articles</a>
+        <a href="../cours.html" aria-current="page">Cours</a>
+        <a href="../ressources.html">Ressources</a>
+        <a href="../parcours.html">Parcours</a>
+        <a class="nav-contact" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sombre entete-page">
+      <div class="wrap">
+        <p class="badge">Série 4 · S'outiller · Fiche 20</p>
+        <h1 class="titre-article">Interroger des clients simulés par l'IA</h1>
+        <a class="retour" href="../cours.html">Toutes les fiches</a>
+      </div>
+    </section>
+
+    <section class="clair">
+      <div class="wrap article">
+<p>Un persona classique est une fiche. Un persona synthétique répond à vos questions&nbsp;: une IA joue le rôle d'un client décrit avec précision, puis d'un autre, et ainsi de suite jusqu'à former un panel. En une journée, vous dégrossissez une offre, un prix ou un argumentaire avant d'aller voir de vrais clients.</p>
+<p>La méthode tient en trois étapes. La première décide de la qualité des deux autres.</p>
+<h2>Étape 1&nbsp;: étudier la population</h2>
+<p>Lancez plusieurs recherches approfondies sur votre cible, dans des outils différents si vous le pouvez. Une IA à qui l'on demande «&nbsp;un créateur d'entreprise type&nbsp;» sort un cliché. Il lui faut des faits&nbsp;:</p>
+<ul>
+<li>la structure de la population, par âge, sexe, revenu, métier, territoire, avec les données de l'Insee ou de la profession&nbsp;;</li>
+<li>les comportements d'achat, les budgets, les canaux&nbsp;;</li>
+<li>les irritants, dans les mots des clients, tirés des avis et des forums&nbsp;;</li>
+<li>les raisons de ne pas acheter. On les oublie toujours.</li>
+</ul>
+<p>Ouvrez les sources, recoupez les chiffres, gardez un document de synthèse. Il nourrira tout le reste.</p>
+<h2>Étape 2&nbsp;: générer des profils représentatifs</h2>
+<p>Fixez d'abord les quotas, à partir de l'étape 1. Si 40&nbsp;% de votre cible a plus de 45 ans, 40&nbsp;% des profils aussi. Demandez ensuite à l'IA de remplir ces quotas, avec pour chaque profil une situation, un budget, des habitudes, des contraintes et une histoire courte.</p>
+<blockquote>À partir de la synthèse jointe, génère 50 profils qui respectent les quotas du tableau. Chaque trait doit s'appuyer sur une donnée de la synthèse. Inclus des profils indifférents, hostiles ou sans budget, dans leurs proportions réelles. Signale les traits que tu as dû supposer.</blockquote>
+<p>Vérifiez la répartition dans un tableur. Les modèles aiment les gens diplômés, curieux et enthousiastes. Votre marché en compte moins.</p>
+<h2>Étape 3&nbsp;: faire passer le questionnaire</h2>
+<ul>
+<li>Interrogez chaque profil dans une conversation séparée, sinon les réponses s'influencent.</li>
+<li>Ne dites pas ce que vous espérez entendre.</li>
+<li>Faites répondre en phrases, puis classez les réponses sur une échelle. Quand on lui demande une note directe de 1 à 5, l'IA se réfugie au milieu.</li>
+<li>Glissez une ou deux questions dont vous connaissez déjà la vraie réponse, par une enquête publiée ou vos propres ventes. Si le panel se trompe là-dessus, jetez le reste.</li>
+<li>Recommencez avec un autre modèle. Un résultat qui change avec l'outil ne vaut rien.</li>
+</ul>
+<p>Lisez les résultats comme des tendances&nbsp;: quelle offre arrive en tête, quelle objection domine, quel mot n'est pas compris.</p>
+<h2>Des moyennes souvent proches du réel</h2>
+<p>Plusieurs équipes ont comparé des répondants simulés à de vraies personnes. Sur les moyennes et les classements, l'écart est souvent faible.</p>
+<div class="defile"><table class="tableau large">
+<thead><tr><th>Étude</th><th>Comparaison</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><th>Argyle et coauteurs, 2023</th><td>GPT-3 et de grandes enquêtes américaines, avec les profils des vrais participants</td><td>Le modèle reproduit les réponses de sous-groupes, et les liens entre idées, attitudes et milieu social</td></tr>
+<tr><th>Brand, Israeli et Ngwe, Harvard</th><td>Prix accepté pour du fluor dans un dentifrice</td><td>3,40 dollars selon l'IA, 3,27 selon une étude auprès de consommateurs</td></tr>
+<tr><th>Maier et coauteurs, 2025</th><td>57 enquêtes de produits d'hygiène, 9&nbsp;300 personnes</td><td>Sur l'intention d'achat, 90&nbsp;% de la fiabilité qu'on obtient en réinterrogeant des humains</td></tr>
+<tr><th>Park et coauteurs, Stanford, 2024, révisée en 2026</th><td>1&nbsp;052 Américains et leur double simulé</td><td>Jusqu'à 72,8&nbsp;% de réponses justes, quand les gens se répètent eux-mêmes à 79,5&nbsp;% deux semaines plus tard</td></tr>
+</tbody></table></div>
+<figure class="schema"><div class="defile"><svg viewBox="0 0 700 190" role="img" aria-label="Part de réponses justes : 60,4 % avec la démographie seule, 69,4 % avec entretien, 72,8 % avec entretien et questionnaire, 79,5 % pour la personne elle-même"><text x="270" y="33" text-anchor="end" font-size="14" fill="#2b1f18" >Double, données démographiques seules</text><rect x="282" y="14" width="217.44" height="28" rx="3" fill="#c9a77c"/><text x="507.44" y="34" text-anchor="start" font-size="16" fill="#2b1f18" font-family="Oswald">60,4&nbsp;%</text><text x="270" y="77" text-anchor="end" font-size="14" fill="#2b1f18" >Double, avec entretien</text><rect x="282" y="58" width="249.84000000000003" height="28" rx="3" fill="#b4532a"/><text x="539.84" y="78" text-anchor="start" font-size="16" fill="#2b1f18" font-family="Oswald">69,4&nbsp;%</text><text x="270" y="121" text-anchor="end" font-size="14" fill="#2b1f18" >Double, entretien et questionnaire</text><rect x="282" y="102" width="262.08" height="28" rx="3" fill="#b4532a"/><text x="552.0799999999999" y="122" text-anchor="start" font-size="16" fill="#2b1f18" font-family="Oswald">72,8&nbsp;%</text><text x="270" y="165" text-anchor="end" font-size="14" fill="#2b1f18" >La personne elle-même</text><rect x="282" y="146" width="286.2" height="28" rx="3" fill="#1f5c58"/><text x="576.2" y="166" text-anchor="start" font-size="16" fill="#2b1f18" font-family="Oswald">79,5&nbsp;%</text></svg></div><figcaption>Part des réponses identiques à celles données par la personne, sur une grande enquête sociale américaine. Source&nbsp;: Park et coauteurs.</figcaption></figure>
+<p>L'étude de Stanford explique aussi pourquoi l'étape 1 compte autant. Avec l'âge, le sexe et les autres données démographiques seules, le double tombe juste à 60,4&nbsp;%. Nourri d'un entretien de deux heures et d'un questionnaire, il gagne douze points.</p>
+<h2>Moyennes justes, individus faux</h2>
+<p>D'autres travaux refroidissent l'enthousiasme, et il faut les lire avant de signer un investissement.</p>
+<p>James Bisbee et ses coauteurs retrouvent en 2024 les bonnes moyennes, avec des réponses bien trop groupées. Sur leurs analyses plus fines, 48&nbsp;% des coefficients diffèrent de ceux de la vraie enquête. La même consigne donnait d'autres résultats quelques mois plus tard, après une mise à jour du modèle.</p>
+<p>Une équipe de Columbia a mené 19 études avec des jumeaux numériques. La corrélation entre une personne et son jumeau plafonne autour de 0,20. Pour prédire un individu précis, l'outil ne vaut presque rien. Les chercheurs décrivent aussi des jumeaux stéréotypés et trop rationnels.</p>
+<p>Deux réserves encore. Ces études portent sur des Américains, et souvent sur des produits très courants. Pour une PME des Pays de la Loire qui lance une offre sans équivalent, la preuve reste à faire. Et l'étude sur les produits d'hygiène est signée par Colgate-Palmolive et par PyMC Labs, un cabinet de science des données.</p>
+<div class="lecon"><p class="etiquette-lecon">Bon usage</p><p>Servez-vous du panel synthétique pour éliminer les mauvaises versions et préparer de meilleures questions. Puis allez voir de vrais clients, même dix. Dans un rapport, écrivez toujours que ces répondants étaient simulés.</p></div>
+<div class="sources"><p>Sources&nbsp;: <a href="https://arxiv.org/abs/2209.06899">Argyle et al.</a>, «&nbsp;Out of One, Many&nbsp;», Political Analysis, 2023&nbsp;; <a href="https://hbswk.hbs.edu/item/can-ai-predict-whether-shoppers-would-pick-crest-over-colgate">Brand, Israeli et Ngwe</a>, «&nbsp;Using LLMs for Market Research&nbsp;», Harvard Business School&nbsp;; <a href="https://arxiv.org/abs/2510.08338">Maier et al.</a>, 2025, prépublication&nbsp;; <a href="https://arxiv.org/abs/2411.10109">Park et al.</a>, «&nbsp;Generative Agent Simulations of 1,000 People&nbsp;», prépublication, version de novembre 2026&nbsp;; <a href="https://www.cambridge.org/core/product/B92267DC26195C7F36E63EA04A47D2FE">Bisbee et al.</a>, «&nbsp;Synthetic Replacements for Human Survey Data?&nbsp;», Political Analysis, 2024&nbsp;; <a href="https://arxiv.org/abs/2509.19088">Toubia et al.</a>, «&nbsp;Digital Twins as Funhouse Mirrors&nbsp;», prépublication.</p></div>
+<div role="navigation" class="suite-cours" aria-label="Fiches voisines"><a href="l-ia-dans-la-demarche.html"><span>Fiche précédente</span>L'IA dans la démarche d'innovation</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="wrap">
+      <p>Valentin Castelli, consultant en innovation, stratégie et IA chez Baker Tilly. Site personnel. Les opinions exprimées ici n'engagent que moi et pas mon employeur.</p>
+    </div>
+  </footer>
+</body>
+</html>
