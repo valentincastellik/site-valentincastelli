@@ -79,6 +79,8 @@ h3 { font-size: 20px; line-height: 1.25; margin: 0 0 10px; }
 .moutarde { --c: var(--moutarde); }
 .olive { --c: var(--olive); }
 .sarcelle { --c: var(--sarcelle); }
+.acajou { --c: #7a3b2e; }
+.brun { --c: var(--brun); }
 
 /* Le cap */
 .duo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
@@ -94,7 +96,7 @@ h3 { font-size: 20px; line-height: 1.25; margin: 0 0 10px; }
 .vous { background: var(--camel); color: var(--chocolat); }
 
 /* Frise */
-.frise { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; position: relative; }
+.frise { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px; position: relative; }
 .frise::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--camel); }
 .frise li { position: relative; padding-top: 30px; }
 .frise li::before { content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ivoire); border: 2px solid var(--rouille); }
@@ -249,3 +251,12 @@ nav a[aria-current="page"] { color: var(--ivoire); border-bottom: 2px solid var(
 .outil { overflow: hidden; }
 .outil img { display: block; width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; margin: -24px -26px 20px; border-bottom: 4px solid var(--c); }
 #artefacts, #skills { scroll-margin-top: 60px; }
+
+/* Le cap : trois approches */
+.approches { display: grid; gap: 12px; }
+#cap .question { font-style: italic; font-size: 19px; color: #fff; margin: 0 0 6px; }
+.approche { border-radius: 12px; padding: 18px 22px; background: #173f3c; color: #9fbab4; }
+.approche h3 { font-size: 15px; letter-spacing: .1em; margin: 0 0 8px; color: #c4d6d1; }
+#cap .approche p { color: inherit; margin: 0; font-size: 16px; }
+.approche.hybride { background: var(--camel); color: var(--chocolat); }
+.approche.hybride h3 { color: var(--chocolat); }

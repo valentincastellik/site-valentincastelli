@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autodiagnostic d'entreprise en 31 questions · Valentin Castelli</title>
+  <meta name="description" content="Trente et une questions pour faire le point sur votre entreprise. Rien n'est envoyé ni enregistré.">
+  <link rel="stylesheet" href="../style.css?v=20261223c">
+  <style>
+    .diag { max-width: 860px; }
+    .theme { margin: 0 0 56px; padding: 0; }
+    .theme h2 { border-left: 6px solid var(--c); padding-left: 16px; }
+    .diag fieldset { border: 1px solid var(--ligne); background: #fffaf2; border-radius: 10px; padding: 18px 22px 14px; margin: 0 0 18px; min-width: 0; }
+    .diag legend { float: left; width: 100%; padding: 0; margin: 0 0 8px; font-family: var(--titre); font-size: 20px; line-height: 1.35; }
+    .diag legend + * { clear: both; }
+    .diag .num { color: var(--c); margin-right: 6px; }
+    .diag label { display: flex; gap: 12px; align-items: baseline; padding: 9px 10px; border-radius: 6px; font-size: 17px; line-height: 1.45; cursor: pointer; }
+    .diag label:hover { background: var(--ivoire); }
+    .diag label:has(input:checked) { background: var(--ivoire); box-shadow: inset 3px 0 0 var(--c); }
+    .diag input { accent-color: var(--rouille); flex: none; width: 17px; height: 17px; transform: translateY(2px); }
+    .diag input:focus-visible, .diag button:focus-visible { outline: 2px solid var(--moutarde); outline-offset: 3px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .diag button { border: 0; cursor: pointer; }
+    .diag button.creux { border: 1px solid var(--brun); background: none; color: var(--chocolat); }
+    #avance { color: var(--gris); font-size: 16px; }
+    #bilan { margin-top: 56px; outline: none; scroll-margin-top: 140px; }
+    .rang { display: grid; grid-template-columns: 200px 1fr; gap: 6px 18px; align-items: center; margin: 0 0 12px; }
+    .rang .nom { font-family: var(--titre); font-size: 17px; }
+    .cases { display: flex; gap: 5px; }
+    .cases span { flex: 1 1 0; max-width: 72px; height: 30px; border-radius: 4px; color: #f7f0e3; font: 14px/30px var(--titre); text-align: center; text-decoration: none; }
+    .v2 { background: var(--sarcelle); } .v1 { background: var(--moutarde); } .cases .v1 { color: var(--chocolat); } .v0 { background: var(--rouille); }
+    .vx { background: none; border: 1px dashed var(--camel); } .cases .vx { color: var(--gris); line-height: 28px; }
+    .legende { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: var(--gris); margin: 18px 0 40px; }
+    .legende i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
+    .chantiers { padding-left: 24px; }
+    .chantiers li { margin: 0 0 14px; font-size: 18px; }
+    .chantiers strong { display: block; font-family: var(--titre); font-weight: 500; font-size: 19px; }
+    .chantiers a { color: var(--rouille); }
+    .note { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--ligne); font-size: 15px; color: var(--gris); }
+    @media (max-width: 600px) { .rang { grid-template-columns: 1fr; } .diag fieldset { padding: 16px 14px 10px; } }
+    @media print { .top, .entete-page, #diag, .pied, #bilan .actions { display: none; } .cases span, .legende i { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+    .theme-ia { --c: var(--gris); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="logo" href="../index.html">Valentin Castelli</a>
+      <nav>
+        <a href="../articles.html">Articles</a>
+        <a href="../cours.html">Cours</a>
+        <a href="../ressources.html" aria-current="page">Ressources</a>
+        <a href="../parcours.html">Parcours</a>
+        <a class="nav-contact" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sombre entete-page">
+      <div class="wrap">
+        <p class="badge">Autodiagnostic</p>
+        <h1 class="titre-article">Où en est votre entreprise&nbsp;?</h1>
+        <p class="chapo">Trente et une questions, une dizaine de minutes. Répondez vite et franchement, personne ne verra vos réponses. Elles restent dans cette page et disparaissent quand vous la fermez.</p>
+      </div>
+    </section>
+
+    <section class="clair">
+      <div class="wrap diag">
+        <noscript><p>Le bilan a besoin de JavaScript. Les questions restent lisibles sans lui.</p></noscript>
+        <form id="diag">
+        <section class="theme rouille" aria-labelledby="t0">
+          <h2 id="t0">Innovation et idées</h2>
+          <fieldset data-t="0" id="q1">
+            <legend><span class="num">1</span> Comment naissent vos projets d'innovation&nbsp;?</legend>
+            <label><input type="radio" name="q1" value="2"><span>D'une démarche organisée&nbsp;: veille, équipe identifiée, étapes</span></label>
+            <label><input type="radio" name="q1" value="1"><span>Par opportunité, de temps en temps</span></label>
+            <label><input type="radio" name="q1" value="0"><span>Les idées existent, le temps manque pour en faire des projets</span></label>
+            <label><input type="radio" name="q1" value="0"><span>L'innovation, ce n'est pas pour nous</span></label>
+            <template><strong>Comment naissent vos projets d'innovation&nbsp;?</strong> Réservez une équipe et des dates, même modestes. <a href="../cours/partir-des-bonnes-conditions.html">Partir des bonnes conditions</a></template>
+          </fieldset>
+          <fieldset data-t="0" id="q2">
+            <legend><span class="num">2</span> Organisez-vous des séances pour chercher des idées&nbsp;?</legend>
+            <label><input type="radio" name="q2" value="2"><span>Oui, régulièrement</span></label>
+            <label><input type="radio" name="q2" value="1"><span>De temps à autre</span></label>
+            <label><input type="radio" name="q2" value="0"><span>Une boîte à idées existe, elle ne sert guère</span></label>
+            <label><input type="radio" name="q2" value="0"><span>Jamais</span></label>
+            <template><strong>Organisez-vous des séances pour chercher des idées&nbsp;?</strong> Une séance de deux heures sur un vrai problème vaut mieux qu'une boîte à idées. <a href="../cours/animer-une-seance-de-creativite.html">Animer une séance de créativité</a></template>
+          </fieldset>
+          <fieldset data-t="0" id="q3">
+            <legend><span class="num">3</span> Vos clients participent-ils à la conception de vos produits et services&nbsp;?</legend>
+            <label><input type="radio" name="q3" value="2"><span>Oui, activement</span></label>
+            <label><input type="radio" name="q3" value="1"><span>Par leurs retours spontanés ou ceux des commerciaux</span></label>
+            <label><input type="radio" name="q3" value="0"><span>Non, pas du tout</span></label>
+            <template><strong>Vos clients participent-ils à la conception de vos produits et services&nbsp;?</strong> Invitez deux clients avant le prochain développement. <a href="../cours/interroger-de-vrais-clients.html">Interroger de vrais clients</a></template>
+          </fieldset>
+        </section>
+        <section class="theme moutarde" aria-labelledby="t1">
+          <h2 id="t1">Marché et concurrents</h2>
+          <fieldset data-t="1" id="q4">
+            <legend><span class="num">4</span> Connaissez-vous l'offre de vos concurrents&nbsp;?</legend>
+            <label><input type="radio" name="q4" value="2"><span>Oui, nous réunissons et analysons leurs offres, la presse et leurs comptes</span></label>
+            <label><input type="radio" name="q4" value="1"><span>Nous avons quelques éléments, réunis au hasard</span></label>
+            <label><input type="radio" name="q4" value="0"><span>Très partiellement, ou pas du tout</span></label>
+            <template><strong>Connaissez-vous l'offre de vos concurrents&nbsp;?</strong> Ouvrez un tableau comparatif et nommez la personne qui le tient à jour. <a href="../cours/enqueter-sur-ses-concurrents.html">Enquêter sur ses concurrents</a></template>
+          </fieldset>
+          <fieldset data-t="1" id="q5">
+            <legend><span class="num">5</span> Savez-vous dire en quoi vous êtes différents&nbsp;?</legend>
+            <label><input type="radio" name="q5" value="2"><span>Oui, sur des points précis qu'aucun concurrent ne peut contester</span></label>
+            <label><input type="radio" name="q5" value="1"><span>Nous avons des spécificités, mal mises en avant</span></label>
+            <label><input type="radio" name="q5" value="0"><span>Nous sommes comme les autres, ni mieux ni pires</span></label>
+            <label><input type="radio" name="q5" value="0"><span>Nous connaissons trop mal nos concurrents pour répondre</span></label>
+            <template><strong>Savez-vous dire en quoi vous êtes différents&nbsp;?</strong> Placez vos forces selon deux axes, bien utilisées et bien montrées. <a href="../cours/le-swot-mutant.html">Le SWOT mutant</a></template>
+          </fieldset>
+          <fieldset data-t="1" id="q6">
+            <legend><span class="num">6</span> Suivez-vous les tendances de votre marché&nbsp;?</legend>
+            <label><input type="radio" name="q6" value="2"><span>Oui, avec un dossier de moins de deux ans, mis à jour</span></label>
+            <label><input type="radio" name="q6" value="1"><span>Quelques études glanées ici et là</span></label>
+            <label><input type="radio" name="q6" value="0"><span>Presque rien, les données nous semblent introuvables</span></label>
+            <label><input type="radio" name="q6" value="0"><span>Nous nous fions à l'instinct</span></label>
+            <template><strong>Suivez-vous les tendances de votre marché&nbsp;?</strong> Quatre questions suffisent pour commencer. <a href="../cours/etude-de-marche.html">L'étude de marché</a></template>
+          </fieldset>
+        </section>
+        <section class="theme olive" aria-labelledby="t2">
+          <h2 id="t2">Clients et ventes</h2>
+          <fieldset data-t="2" id="q7">
+            <legend><span class="num">7</span> Comment vos clients se répartissent-ils&nbsp;?</legend>
+            <label><input type="radio" name="q7" value="2"><span>Aucun ne dépasse 10&nbsp;% du chiffre d'affaires</span></label>
+            <label><input type="radio" name="q7" value="1"><span>Le premier pèse entre 10 et 25&nbsp;%</span></label>
+            <label><input type="radio" name="q7" value="0"><span>Le premier pèse plus de 25&nbsp;%</span></label>
+            <label><input type="radio" name="q7" value="0"><span>Une poignée de clients fait plus de 75&nbsp;%</span></label>
+            <template><strong>Comment vos clients se répartissent-ils&nbsp;?</strong> Écrivez le scénario où le premier client s'en va. Combien de mois tenez-vous&nbsp;? <a href="../cours/faire-grandir-une-boulangerie.html">Neuf façons de grandir</a></template>
+          </fieldset>
+          <fieldset data-t="2" id="q8">
+            <legend><span class="num">8</span> Répondez-vous vite aux demandes de devis&nbsp;?</legend>
+            <label><input type="radio" name="q8" value="2"><span>Oui, personne ne se plaint du délai</span></label>
+            <label><input type="radio" name="q8" value="1"><span>Cela dépend des périodes</span></label>
+            <label><input type="radio" name="q8" value="0"><span>Souvent en retard</span></label>
+            <label><input type="radio" name="q8" value="0"><span>Nous ne mesurons pas ce délai</span></label>
+            <label><input type="radio" name="q8" value="x"><span>Nous ne faisons pas de devis</span></label>
+            <template><strong>Répondez-vous vite aux demandes de devis&nbsp;?</strong> Mesurez le délai pendant un mois, puis fixez une limite connue de tous.</template>
+          </fieldset>
+          <fieldset data-t="2" id="q9">
+            <legend><span class="num">9</span> Relancez-vous les devis envoyés&nbsp;?</legend>
+            <label><input type="radio" name="q9" value="2"><span>Tous, systématiquement</span></label>
+            <label><input type="radio" name="q9" value="1"><span>Les plus importants</span></label>
+            <label><input type="radio" name="q9" value="0"><span>Presque jamais</span></label>
+            <label><input type="radio" name="q9" value="x"><span>Nous ne faisons pas de devis</span></label>
+            <template><strong>Relancez-vous les devis envoyés&nbsp;?</strong> Donnez une date de relance à chaque devis le jour où il part.</template>
+          </fieldset>
+          <fieldset data-t="2" id="q10">
+            <legend><span class="num">10</span> Votre fichier clients est-il utilisable&nbsp;?</legend>
+            <label><input type="radio" name="q10" value="2"><span>Oui, structuré et à jour</span></label>
+            <label><input type="radio" name="q10" value="1"><span>Il existe, sans mise à jour régulière</span></label>
+            <label><input type="radio" name="q10" value="0"><span>Il existe, personne ne le consulte ou n'y accède facilement</span></label>
+            <label><input type="radio" name="q10" value="0"><span>Nous n'en avons pas</span></label>
+            <template><strong>Votre fichier clients est-il utilisable&nbsp;?</strong> Commencez par les cinquante clients qui comptent et une personne responsable.</template>
+          </fieldset>
+          <fieldset data-t="2" id="q11">
+            <legend><span class="num">11</span> Mesurez-vous la satisfaction de vos clients&nbsp;?</legend>
+            <label><input type="radio" name="q11" value="2"><span>Oui, régulièrement</span></label>
+            <label><input type="radio" name="q11" value="1"><span>Une fois, il y a plus de deux ans</span></label>
+            <label><input type="radio" name="q11" value="0"><span>Jamais</span></label>
+            <template><strong>Mesurez-vous la satisfaction de vos clients&nbsp;?</strong> Dix appels à dix clients en apprennent beaucoup. <a href="../cours/interroger-de-vrais-clients.html">Interroger de vrais clients</a></template>
+          </fieldset>
+          <fieldset data-t="2" id="q12">
+            <legend><span class="num">12</span> Avec quoi prospectez-vous&nbsp;?</legend>
+            <label><input type="radio" name="q12" value="2"><span>Plusieurs canaux actifs et suivis&nbsp;: site, réseaux, référencement, supports</span></label>
+            <label><input type="radio" name="q12" value="1"><span>Un site et des plaquettes</span></label>
+            <label><input type="radio" name="q12" value="0"><span>Des fiches produits, ou rien, le bouche-à-oreille suffit</span></label>
+            <template><strong>Avec quoi prospectez-vous&nbsp;?</strong> Le bouche-à-oreille marche jusqu'au jour où il s'arrête. Ouvrez un second canal.</template>
+          </fieldset>
+          <fieldset data-t="2" id="q13">
+            <legend><span class="num">13</span> Qui vend&nbsp;?</legend>
+            <label><input type="radio" name="q13" value="2"><span>Une équipe, avec un suivi en place</span></label>
+            <label><input type="radio" name="q13" value="1"><span>Le dirigeant seul</span></label>
+            <label><input type="radio" name="q13" value="0"><span>Un peu tout le monde, sans organisation</span></label>
+            <label><input type="radio" name="q13" value="x"><span>Notre activité n'a pas besoin de commerciaux</span></label>
+            <template><strong>Qui vend&nbsp;?</strong> Décrivez le parcours d'une vente, du premier contact à la facture, avec un nom par étape.</template>
+          </fieldset>
+        </section>
+        <section class="theme acajou" aria-labelledby="t3">
+          <h2 id="t3">Risques et finances</h2>
+          <fieldset data-t="3" id="q14">
+            <legend><span class="num">14</span> Dépendez-vous de quelques personnes&nbsp;?</legend>
+            <label><input type="radio" name="q14" value="2"><span>Des personnes clés existent, leur remplacement est prévu</span></label>
+            <label><input type="radio" name="q14" value="1"><span>Seule la direction est indispensable</span></label>
+            <label><input type="radio" name="q14" value="0"><span>Oui, et nous croisons les doigts</span></label>
+            <label><input type="radio" name="q14" value="0"><span>Oui, un départ nous mettrait en difficulté</span></label>
+            <template><strong>Dépendez-vous de quelques personnes&nbsp;?</strong> Listez les tâches qu'une seule personne sait faire, direction comprise.</template>
+          </fieldset>
+          <fieldset data-t="3" id="q15">
+            <legend><span class="num">15</span> Votre situation financière&nbsp;?</legend>
+            <label><input type="radio" name="q15" value="2"><span>Saine</span></label>
+            <label><input type="radio" name="q15" value="1"><span>Tendue, avec de bonnes perspectives et des banques qui suivent</span></label>
+            <label><input type="radio" name="q15" value="1"><span>Correcte, sans beaucoup de marge</span></label>
+            <label><input type="radio" name="q15" value="0"><span>En zone rouge depuis un moment</span></label>
+            <template><strong>Votre situation financière&nbsp;?</strong> Parlez-en tôt, à votre expert-comptable et à votre banque. Les solutions sont plus nombreuses avant l'impasse.</template>
+          </fieldset>
+          <fieldset data-t="3" id="q16">
+            <legend><span class="num">16</span> Vos impayés&nbsp;?</legend>
+            <label><input type="radio" name="q16" value="2"><span>Faibles</span></label>
+            <label><input type="radio" name="q16" value="1"><span>Présents, au niveau habituel</span></label>
+            <label><input type="radio" name="q16" value="0"><span>Très importants</span></label>
+            <label><input type="radio" name="q16" value="0"><span>Nous ne les suivons pas</span></label>
+            <template><strong>Vos impayés&nbsp;?</strong> Sortez la liste des factures échues chaque lundi.</template>
+          </fieldset>
+          <fieldset data-t="3" id="q17">
+            <legend><span class="num">17</span> Avez-vous un plan de trésorerie prévisionnel&nbsp;?</legend>
+            <label><input type="radio" name="q17" value="2"><span>Oui, détaillé et mis à jour</span></label>
+            <label><input type="radio" name="q17" value="1"><span>Oui, dans les grandes lignes</span></label>
+            <label><input type="radio" name="q17" value="0"><span>Non</span></label>
+            <label><input type="radio" name="q17" value="0"><span>Non, notre trésorerie a toujours été bonne</span></label>
+            <template><strong>Avez-vous un plan de trésorerie prévisionnel&nbsp;?</strong> Un tableau à treize semaines suffit pour voir venir un trou.</template>
+          </fieldset>
+          <fieldset data-t="3" id="q18">
+            <legend><span class="num">18</span> Quels tableaux de bord utilisez-vous&nbsp;?</legend>
+            <label><input type="radio" name="q18" value="2"><span>Un suivi mensuel des ventes, des commandes et de la rentabilité</span></label>
+            <label><input type="radio" name="q18" value="1"><span>Un suivi du chiffre d'affaires, parfois du carnet de commandes</span></label>
+            <label><input type="radio" name="q18" value="0"><span>Des tableaux éparpillés</span></label>
+            <label><input type="radio" name="q18" value="0"><span>Un point avec le comptable à la clôture, ou rien</span></label>
+            <template><strong>Quels tableaux de bord utilisez-vous&nbsp;?</strong> Cinq chiffres par mois, toujours les mêmes, sur une page.</template>
+          </fieldset>
+          <fieldset data-t="3" id="q19">
+            <legend><span class="num">19</span> Connaissez-vous la rentabilité de chaque produit ou prestation&nbsp;?</legend>
+            <label><input type="radio" name="q19" value="2"><span>Oui, avec une bonne vision par ligne</span></label>
+            <label><input type="radio" name="q19" value="1"><span>Nous regardons le résultat global chaque mois</span></label>
+            <label><input type="radio" name="q19" value="0"><span>Nous savons que certains perdent de l'argent, sans savoir lesquels</span></label>
+            <template><strong>Connaissez-vous la rentabilité de chaque produit ou prestation&nbsp;?</strong> Prenez vos cinq plus grosses ventes et calculez leur marge réelle, heures comprises.</template>
+          </fieldset>
+        </section>
+        <section class="theme brun" aria-labelledby="t4">
+          <h2 id="t4">Production et outils</h2>
+          <fieldset data-t="4" id="q20">
+            <legend><span class="num">20</span> Travaillez-vous vos coûts d'achat&nbsp;?</legend>
+            <label><input type="radio" name="q20" value="2"><span>Oui, régulièrement</span></label>
+            <label><input type="radio" name="q20" value="0"><span>Pas le temps</span></label>
+            <label><input type="radio" name="q20" value="1"><span>Le montant ne justifie pas l'effort</span></label>
+            <template><strong>Travaillez-vous vos coûts d'achat&nbsp;?</strong> Remettez en concurrence vos trois premiers postes d'achat.</template>
+          </fieldset>
+          <fieldset data-t="4" id="q21">
+            <legend><span class="num">21</span> Simplifiez-vous vos produits et vos façons de faire&nbsp;?</legend>
+            <label><input type="radio" name="q21" value="2"><span>Oui, régulièrement</span></label>
+            <label><input type="radio" name="q21" value="1"><span>Nous voyons quoi faire, sans temps ni moyens</span></label>
+            <label><input type="radio" name="q21" value="1"><span>Tout est déjà au mieux</span></label>
+            <label><input type="radio" name="q21" value="0"><span>Jamais</span></label>
+            <template><strong>Simplifiez-vous vos produits et vos façons de faire&nbsp;?</strong> Suivez une commande du premier appel à la livraison et notez chaque attente. <a href="../cours/la-boite-a-outils.html">La boîte à outils</a></template>
+          </fieldset>
+          <fieldset data-t="4" id="q22">
+            <legend><span class="num">22</span> Vos outils de planification et de qualité&nbsp;?</legend>
+            <label><input type="radio" name="q22" value="2"><span>Maîtrisés et partagés</span></label>
+            <label><input type="radio" name="q22" value="1"><span>Trop complexes ou trop nombreux</span></label>
+            <label><input type="radio" name="q22" value="0"><span>Nous faisons avec les moyens du bord</span></label>
+            <template><strong>Vos outils de planification et de qualité&nbsp;?</strong> Supprimez un outil avant d'en ajouter un.</template>
+          </fieldset>
+          <fieldset data-t="4" id="q23">
+            <legend><span class="num">23</span> Votre informatique et vos données&nbsp;?</legend>
+            <label><input type="radio" name="q23" value="2"><span>À jour, sécurisées, conformes au RGPD</span></label>
+            <label><input type="radio" name="q23" value="1"><span>Imparfaites, avec un chantier en cours</span></label>
+            <label><input type="radio" name="q23" value="0"><span>Des outils éparpillés, la priorité est ailleurs</span></label>
+            <label><input type="radio" name="q23" value="0"><span>De la bureautique simple</span></label>
+            <template><strong>Votre informatique et vos données&nbsp;?</strong> Testez cette semaine la restauration d'une sauvegarde.</template>
+          </fieldset>
+        </section>
+        <section class="theme sarcelle" aria-labelledby="t5">
+          <h2 id="t5">Équipe et cap</h2>
+          <fieldset data-t="5" id="q24">
+            <legend><span class="num">24</span> Savez-vous où sera l'entreprise dans cinq ans&nbsp;?</legend>
+            <label><input type="radio" name="q24" value="2"><span>Oui, avec un plan écrit, chiffré et révisable</span></label>
+            <label><input type="radio" name="q24" value="1"><span>Une idée, rien d'écrit</span></label>
+            <label><input type="radio" name="q24" value="0"><span>Le quotidien prend toute la place</span></label>
+            <template><strong>Savez-vous où sera l'entreprise dans cinq ans&nbsp;?</strong> Écrivez une page. Vous la corrigerez. <a href="../cours/un-business-plan-selon-son-lecteur.html">Un business plan selon son lecteur</a></template>
+          </fieldset>
+          <fieldset data-t="5" id="q25">
+            <legend><span class="num">25</span> L'information circule-t-elle&nbsp;?</legend>
+            <label><input type="radio" name="q25" value="2"><span>Des réunions planifiées, avec un ordre du jour et des actions suivies</span></label>
+            <label><input type="radio" name="q25" value="1"><span>Des réunions régulières, peu préparées</span></label>
+            <label><input type="radio" name="q25" value="0"><span>Trop rares, trop informelles, ou inexistantes</span></label>
+            <template><strong>L'information circule-t-elle&nbsp;?</strong> Une réunion courte, à heure fixe, avec la liste des actions de la fois précédente.</template>
+          </fieldset>
+          <fieldset data-t="5" id="q26">
+            <legend><span class="num">26</span> Anticipez-vous les emplois et les compétences&nbsp;?</legend>
+            <label><input type="radio" name="q26" value="2"><span>Oui, avec un plan de formation et d'embauche relié à la stratégie</span></label>
+            <label><input type="radio" name="q26" value="1"><span>Une idée générale, rien d'écrit</span></label>
+            <label><input type="radio" name="q26" value="0"><span>Pas le temps</span></label>
+            <template><strong>Anticipez-vous les emplois et les compétences&nbsp;?</strong> Notez les départs probables à trois ans et les savoir-faire qui partiraient avec.</template>
+          </fieldset>
+          <fieldset data-t="5" id="q27">
+            <legend><span class="num">27</span> Chacun sait-il ce qu'on attend de lui&nbsp;?</legend>
+            <label><input type="radio" name="q27" value="2"><span>Oui, les postes et les tâches sont définis</span></label>
+            <label><input type="radio" name="q27" value="1"><span>À peu près, avec des couacs ponctuels</span></label>
+            <label><input type="radio" name="q27" value="0"><span>Tout s'improvise, et cela pose problème</span></label>
+            <template><strong>Chacun sait-il ce qu'on attend de lui&nbsp;?</strong> Demandez à trois personnes de décrire leur poste. Comparez avec votre version.</template>
+          </fieldset>
+          <fieldset data-t="5" id="q28">
+            <legend><span class="num">28</span> Que représente la RSE chez vous&nbsp;?</legend>
+            <label><input type="radio" name="q28" value="2"><span>Des actions en cours</span></label>
+            <label><input type="radio" name="q28" value="1"><span>Un souhait</span></label>
+            <label><input type="radio" name="q28" value="0"><span>Un sujet pour plus tard</span></label>
+            <label><input type="radio" name="q28" value="0"><span>Je ne vois pas de quoi il s'agit</span></label>
+            <template><strong>Que représente la RSE chez vous&nbsp;?</strong> Un grand client finira par vous poser la question. Préparez une réponse vraie, même courte.</template>
+          </fieldset>
+        </section>
+        <section class="theme theme-ia" aria-labelledby="t6">
+          <h2 id="t6">Intelligence artificielle</h2>
+          <fieldset data-t="6" id="q29">
+            <legend><span class="num">29</span> Qui se sert de l'IA dans l'entreprise&nbsp;?</legend>
+            <label><input type="radio" name="q29" value="2"><span>Des usages choisis, avec un résultat mesuré</span></label>
+            <label><input type="radio" name="q29" value="1"><span>Des essais individuels, connus de la direction</span></label>
+            <label><input type="radio" name="q29" value="0"><span>Sans doute des salariés, nous ne savons ni qui ni pour quoi</span></label>
+            <label><input type="radio" name="q29" value="0"><span>Personne</span></label>
+            <template><strong>Qui se sert de l'IA dans l'entreprise&nbsp;?</strong> Faites raconter à chaque équipe sa tâche la plus répétitive. Choisissez-en une, chronométrez avant et après. <a href="../cours/l-ia-dans-la-demarche.html">L'IA dans la démarche d'innovation</a></template>
+          </fieldset>
+          <fieldset data-t="6" id="q30">
+            <legend><span class="num">30</span> Avez-vous fixé des règles sur les outils et les données&nbsp;?</legend>
+            <label><input type="radio" name="q30" value="2"><span>Oui, écrites et connues&nbsp;: outils autorisés, données interdites</span></label>
+            <label><input type="radio" name="q30" value="1"><span>Des consignes orales</span></label>
+            <label><input type="radio" name="q30" value="0"><span>Aucune</span></label>
+            <template><strong>Avez-vous fixé des règles sur les outils et les données&nbsp;?</strong> Une page suffit&nbsp;: les outils autorisés, les données à ne jamais y mettre, la personne à appeler.</template>
+          </fieldset>
+          <fieldset data-t="6" id="q31">
+            <legend><span class="num">31</span> Les équipes sont-elles préparées à travailler avec l'IA&nbsp;?</legend>
+            <label><input type="radio" name="q31" value="2"><span>Oui, formées sur leur métier et associées aux choix</span></label>
+            <label><input type="radio" name="q31" value="1"><span>Une initiation, sans suite</span></label>
+            <label><input type="radio" name="q31" value="0"><span>Non, chacun se débrouille</span></label>
+            <label><input type="radio" name="q31" value="0"><span>Le sujet n'a pas été abordé avec elles</span></label>
+            <template><strong>Les équipes sont-elles préparées à travailler avec l'IA&nbsp;?</strong> Le règlement européen sur l'IA demande aux entreprises qui l'utilisent de prendre des mesures pour développer la maîtrise de l'IA dans leurs équipes. Partez d'un cas par métier, et parlez de l'organisation du travail, avec le CSE s'il y en a un.</template>
+          </fieldset>
+        </section>
+        <div class="actions"><button type="submit" class="bouton plein">Voir le bilan</button> <span id="avance" aria-live="polite">0 réponse sur 31</span></div>
+        </form>
+        <div id="bilan" tabindex="-1" hidden></div>
+        <p class="note">Ce questionnaire ouvre une discussion, il ne rend pas de verdict. Il est adapté d'un questionnaire que j'utilise, complété en décembre 2026 par trois questions sur l'IA. Le classement des réponses est un choix de méthode, discutable selon votre métier.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="wrap">
+      <p>Valentin Castelli, consultant en innovation, stratégie et IA chez Baker Tilly. Site personnel. Les opinions exprimées ici n'engagent que moi et pas mon employeur.</p>
+    </div>
+  </footer>
+<script>
+(function () {
+  var form = document.getElementById('diag'), bilan = document.getElementById('bilan'), avance = document.getElementById('avance');
+  var questions = Array.prototype.slice.call(form.querySelectorAll('fieldset'));
+  var themes = Array.prototype.map.call(form.querySelectorAll('.theme h2'), function (h) { return h.textContent; });
+  var noms = { '2': 'acquis', '1': 'à surveiller', '0': 'à travailler', 'x': 'sans réponse ou sans objet' };
+
+  function reponse(f) { var i = f.querySelector('input:checked'); return i ? i.value : null; }
+  function el(tag, classe, texte) { var e = document.createElement(tag); if (classe) e.className = classe; if (texte) e.textContent = texte; return e; }
+  function compter() {
+    var n = questions.filter(function (f) { return reponse(f) !== null; }).length;
+    avance.textContent = n + (n > 1 ? ' réponses' : ' réponse') + ' sur ' + questions.length;
+    return n;
+  }
+  function liste(titre, intro, choix) {
+    if (!choix.length) return;
+    bilan.appendChild(el('h3', '', titre));
+    bilan.appendChild(el('p', '', intro));
+    var ul = el('ul', 'chantiers');
+    choix.forEach(function (f) { var li = el('li'); li.appendChild(f.querySelector('template').content.cloneNode(true)); ul.appendChild(li); });
+    bilan.appendChild(ul);
+  }
+
+  form.addEventListener('change', function () { compter(); if (!bilan.hidden) dessiner(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!compter()) { avance.textContent = 'Répondez à une question au moins.'; return; }
+    dessiner(); bilan.focus({ preventScroll: true }); bilan.scrollIntoView();
+  });
+
+  function dessiner() {
+    bilan.textContent = ''; bilan.hidden = false;
+    var par = { '2': [], '1': [], '0': [] };
+    questions.forEach(function (f) { var r = reponse(f); if (par[r]) par[r].push(f); });
+    bilan.appendChild(el('h2', '', 'Votre bilan'));
+    bilan.appendChild(el('p', '', par['2'].length + ' acquis, ' + par['1'].length + ' à surveiller, ' + par['0'].length + ' à travailler. Une ligne presque toute rouille compte plus que le total.'));
+    themes.forEach(function (t, i) {
+      var rang = el('div', 'rang'), cases = el('div', 'cases');
+      rang.appendChild(el('span', 'nom', t));
+      questions.forEach(function (f) {
+        if (+f.dataset.t !== i) return;
+        var r = reponse(f) || 'x', c = el('span', 'v' + r, f.id.slice(1));
+        c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Question ' + f.id.slice(1) + ' : ' + noms[r]); c.title = noms[r];
+        cases.appendChild(c);
+      });
+      rang.appendChild(cases); bilan.appendChild(rang);
+    });
+    var leg = el('p', 'legende');
+    ['2', '1', '0', 'x'].forEach(function (k) { var s = el('span'); s.appendChild(el('i', 'v' + k)); s.appendChild(document.createTextNode(noms[k])); leg.appendChild(s); });
+    bilan.appendChild(leg);
+    liste('Vos chantiers', 'Choisissez-en deux pour le trimestre, pas plus.', par['0']);
+    liste('À garder à l\u2019œil', 'Rien d\u2019urgent. Relisez cette liste dans six mois.', par['1']);
+    var a = el('div', 'actions');
+    var imp = el('button', 'bouton plein', 'Imprimer ou enregistrer en PDF'); imp.type = 'button'; imp.addEventListener('click', function () { window.print(); });
+    var rec = el('button', 'bouton creux', 'Recommencer'); rec.type = 'button';
+    rec.addEventListener('click', function () { form.reset(); bilan.hidden = true; compter(); window.scrollTo(0, 0); });
+    a.appendChild(imp); a.appendChild(rec); bilan.appendChild(a);
+  }
+  compter();
+})();
+</script>
+</body>
+</html>

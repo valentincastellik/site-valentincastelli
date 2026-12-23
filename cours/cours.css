@@ -34,3 +34,5 @@
   .suite-cours .suivante { grid-column: 1; }
   .schema { padding: 14px; }
 }
+.article code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; background: var(--ivoire); border: 1px solid var(--ligne); border-radius: 4px; padding: 1px 5px; }
+.article > ol { font-size: 18px; }
