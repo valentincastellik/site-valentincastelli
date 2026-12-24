@@ -260,3 +260,7 @@ nav a[aria-current="page"] { color: var(--ivoire); border-bottom: 2px solid var(
 #cap .approche p { color: inherit; margin: 0; font-size: 16px; }
 .approche.hybride { background: var(--camel); color: var(--chocolat); }
 .approche.hybride h3 { color: var(--chocolat); }
+
+/* Image en tête d'article */
+.illustration { margin: 0 0 36px; }
+.illustration img { display: block; width: 100%; height: auto; border-radius: 10px; }
