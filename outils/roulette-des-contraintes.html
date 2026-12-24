@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La roulette des contraintes · Valentin Castelli</title>
+  <meta name="description" content="Un tirage au sort de six conditions, vingt minutes pour trouver une innovation qui les respecte. Exercice tiré de mon cours de management de l'innovation.">
+  <link rel="stylesheet" href="../style.css?v=20261223c">
+  <style>
+    .jeu { padding: 56px 0 72px; }
+    .commandes { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; margin: 0 0 28px; }
+    .jeu button { cursor: pointer; }
+    .jeu .plein { border: 0; }
+    .jeu .plein:hover { background: var(--camel); }
+    .jeu .creux { border: 1px solid var(--brun); background: none; color: var(--chocolat); }
+    .jeu .creux:hover { background: #fffaf2; }
+    .jeu button:disabled { opacity: .55; cursor: default; }
+    .jeu button:focus-visible, .jeu select:focus-visible, .jeu input:focus-visible, .jeu summary:focus-visible { outline: 2px solid var(--moutarde); outline-offset: 3px; }
+    .jeu [hidden] { display: none; }
+    #etat { font-size: 16px; color: var(--gris); }
+    .roues { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+    .roue { display: flex; flex-direction: column; background: #fffaf2; border: 1px solid var(--ligne); border-top: 5px solid var(--c); border-radius: 10px; padding: 20px 24px 18px; }
+    .roue .type { font-family: var(--titre); text-transform: uppercase; letter-spacing: .14em; font-size: 13px; color: var(--c); margin: 0 0 4px; }
+    .roue h2 { font-size: 22px; font-weight: 500; text-transform: none; margin: 0; }
+    .roue .sous { margin: 2px 0 14px; font-size: 15px; color: var(--gris); }
+    .valeur { flex: 1; display: flex; align-items: center; min-height: 118px; border-top: 1px solid var(--ligne); padding: 12px 0 0; }
+    .valeur p { margin: 0; font-size: 21px; line-height: 1.35; }
+    .tourne .valeur p { opacity: .4; }
+    .vide .valeur p { font-family: var(--titre); font-size: 44px; color: var(--camel); }
+    .marche { font-family: var(--titre); font-size: 14px; letter-spacing: .04em; background: var(--brun); color: var(--ivoire); border-radius: 999px; padding: 2px 10px; margin-left: 6px; white-space: nowrap; }
+    .relancer { align-self: flex-start; margin-top: 14px; font: 600 14px -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--chocolat); background: none; border: 1px solid var(--camel); border-radius: 999px; padding: 8px 16px; }
+    .relancer:hover:not(:disabled) { background: var(--ivoire); border-color: var(--brun); }
+    .reglages { margin-top: 32px; border: 1px solid var(--ligne); border-radius: 10px; padding: 14px 20px; font-size: 16px; }
+    .reglages summary { cursor: pointer; font-family: var(--titre); font-size: 18px; }
+    .reglages .champs { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 18px 0; }
+    .reglages select { font: inherit; display: block; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--camel); border-radius: 6px; background: #fffaf2; color: var(--encre); }
+    .reglages fieldset { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
+    .reglages legend { padding: 0; margin-bottom: 8px; }
+    .reglages fieldset label { display: inline-flex; align-items: center; gap: 8px; margin: 0 20px 8px 0; }
+    .reglages input { accent-color: var(--rouille); width: 17px; height: 17px; }
+    #texte { width: 100%; min-height: 220px; margin: 0 0 24px; padding: 14px; font: 16px/1.5 Georgia, serif; border: 1px solid var(--camel); border-radius: 6px; background: #fffaf2; color: var(--encre); }
+    @media (max-width: 600px) { .jeu { padding: 36px 0 56px; } .valeur { min-height: 92px; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="logo" href="../index.html">Valentin Castelli</a>
+      <nav>
+        <a href="../articles.html">Articles</a>
+        <a href="../cours.html">Cours</a>
+        <a href="../ressources.html" aria-current="page">Ressources</a>
+        <a href="../parcours.html">Parcours</a>
+        <a class="nav-contact" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sombre entete-page">
+      <div class="wrap">
+        <p class="badge">Exercice d'innovation</p>
+        <h1 class="titre-article">La roulette des contraintes</h1>
+        <p class="chapo">Votre projet ne démarre pas d'une page blanche, il démarre d'un tirage. Six conditions que vous n'avez pas choisies, vingt minutes pour trouver l'idée qui les respecte toutes.</p>
+        <a class="retour" href="../cours/a-vous-de-jouer.html">Lire la règle et un exemple</a>
+      </div>
+    </section>
+
+    <section class="clair jeu">
+      <div class="wrap">
+        <noscript><p>Le tirage a besoin de JavaScript.</p></noscript>
+        <div class="commandes">
+          <button type="button" class="bouton plein" id="tirer">Lancer le tirage</button>
+          <button type="button" class="bouton creux" id="copier" hidden>Copier mon tirage</button>
+          <span id="etat" role="status"></span>
+        </div>
+        <textarea id="texte" aria-label="Votre tirage, à copier" readonly hidden></textarea>
+        <div class="roues" id="roues"></div>
+
+        <details class="reglages">
+          <summary>Réglages</summary>
+          <div class="champs">
+            <label>Contraintes en plus des quatre roues fixes
+              <select id="nombre"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+            </label>
+            <label>Droit de relancer une roue
+              <select id="droit"><option value="1" selected>une fois par tirage</option><option value="0">jamais</option><option value="illimite">autant qu'on veut</option></select>
+            </label>
+          </div>
+          <fieldset id="choix"><legend>Contraintes qui peuvent sortir</legend></fieldset>
+          <p id="note-reglages">Les réglages s'appliquent au prochain tirage.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="clair bordure">
+      <div class="wrap article">
+        <h2 style="margin-top:0">Vingt minutes, montre en main</h2>
+        <p>Écrivez votre idée en trois phrases. La première dit pour qui et quel problème, la deuxième décrit la solution, la dernière nomme celui qui paie.</p>
+        <p>Ajoutez le premier test à faire, celui qui tient en une semaine et coûte le moins possible. Puis reprenez les six cartes une à une. Une seule condition contournée, et l'idée repart à l'atelier.</p>
+        <p>Le tirage se contredit&nbsp;? Gardez-le. Une application sans aucun écran oblige à se demander à quoi sert l'écran.</p>
+        <p>Rien n'est envoyé ni enregistré. Copiez votre tirage avant de fermer la page.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="wrap">
+      <p>Valentin Castelli, consultant en innovation, stratégie et IA chez Baker Tilly. Site personnel. Les opinions exprimées ici n'engagent que moi et pas mon employeur.</p>
+    </div>
+  </footer>
+<script>
+(function () {
+  // Les listes. Une ligne par possibilité : on peut en ajouter ou en retirer librement.
+  // fixe : la roue sort à chaque tirage. m : type de marché, facultatif.
+  var ROUES = [
+    { id: "cible", titre: "Public cible", sous: "vous innovez pour eux, pas pour vous", fixe: true, valeurs: [
+      { v: "Adolescents de 12 à 15 ans", m: "BtoC" },
+      { v: "Étudiants boursiers en colocation", m: "BtoC" },
+      { v: "Personnes de plus de 80 ans vivant seules à domicile", m: "BtoC" },
+      { v: "Aidants familiaux d'un parent dépendant", m: "BtoC" },
+      { v: "Infirmiers de nuit en centre hospitalier", m: "BtoC" },
+      { v: "Agents de sécurité en vacation de 12 heures", m: "BtoC" },
+      { v: "Familles monoparentales sous le seuil de pauvreté", m: "BtoC" },
+      { v: "Personnes en situation de handicap moteur", m: "BtoC" },
+      { v: "Personnes malvoyantes", m: "BtoC" },
+      { v: "Personnes sourdes ou malentendantes appareillées", m: "BtoC" },
+      { v: "Touristes étrangers non francophones", m: "BtoC" },
+      { v: "Chauffeurs routiers longue distance", m: "BtoC" },
+      { v: "Enseignants du premier degré", m: "BtoC" },
+      { v: "Saisonniers agricoles logés sur l'exploitation", m: "BtoC" },
+      { v: "Détenus en fin de peine", m: "BtoC" },
+      { v: "Jeunes parents d'un premier enfant", m: "BtoC" },
+      { v: "Femmes enceintes à plus de 45 minutes d'une maternité", m: "BtoC" },
+      { v: "Adultes en reconversion professionnelle après 45 ans", m: "BtoC" },
+      { v: "Habitants d'une commune sans médecin généraliste", m: "BtoC" },
+      { v: "Plaisanciers propriétaires d'un bateau de moins de 7 mètres", m: "BtoC" },
+      { v: "Propriétaires d'un logement classé F ou G", m: "BtoC" },
+      { v: "Retraités agricoles à moins de 1 000 euros de pension", m: "BtoC" },
+      { v: "Adultes en situation d'illettrisme", m: "BtoC" },
+      { v: "Joueurs de jeux vidéo de moins de 25 ans", m: "BtoC" },
+      { v: "Coureurs amateurs préparant un premier marathon", m: "BtoC" },
+      { v: "Patients en hospitalisation à domicile", m: "BtoC" },
+      { v: "Militaires de retour d'opération extérieure", m: "BtoC" },
+      { v: "Familles d'accueil de l'aide sociale à l'enfance", m: "BtoC" },
+      { v: "Personnes hébergées en urgence à l'hôtel", m: "BtoC" },
+      { v: "Salariés mutés dans une région qu'ils ne connaissent pas", m: "BtoC" },
+      { v: "Personnes diabétiques de type 2", m: "BtoC" },
+      { v: "Adolescents en décrochage scolaire", m: "BtoC" },
+      { v: "Propriétaires de chien en appartement", m: "BtoC" },
+      { v: "Personnes en télétravail cinq jours sur cinq", m: "BtoC" },
+      { v: "PME industrielle de 50 salariés, sous-traitance automobile", m: "BtoB" },
+      { v: "Exploitation agricole en polyculture-élevage, deux associés", m: "BtoB" },
+      { v: "Coopérative laitière de 900 adhérents", m: "BtoB" },
+      { v: "Transporteur routier régional, 60 camions", m: "BtoB" },
+      { v: "Cabinet d'expertise comptable de 12 collaborateurs", m: "BtoB" },
+      { v: "Chantier naval de réparation, 120 salariés", m: "BtoB" },
+      { v: "Supermarché indépendant de 2 500 m²", m: "BtoB" },
+      { v: "Groupement de 14 pharmacies", m: "BtoB" },
+      { v: "Laboratoire d'analyses médicales multisites", m: "BtoB" },
+      { v: "Entreprise de travaux publics, 90 salariés", m: "BtoB" },
+      { v: "Hôtel-restaurant ouvert cinq mois par an", m: "BtoB" },
+      { v: "EHPAD privé de 80 lits", m: "BtoB" },
+      { v: "Éditeur de logiciel de 15 personnes", m: "BtoB" },
+      { v: "Entreprise adaptée employant 40 travailleurs handicapés", m: "BtoB" },
+      { v: "Élevage porcin en filière longue", m: "BtoB" },
+      { v: "Conserverie de poisson", m: "BtoB" },
+      { v: "Ostréiculteur du golfe du Morbihan", m: "BtoB" },
+      { v: "Menuiserie industrielle de 30 salariés", m: "BtoB" },
+      { v: "Garage automobile indépendant", m: "BtoB" },
+      { v: "Société de nettoyage, 200 agents en horaires décalés", m: "BtoB" },
+      { v: "Agence d'intérim spécialisée dans le bâtiment", m: "BtoB" },
+      { v: "Exploitant de parcs éoliens terrestres", m: "BtoB" },
+      { v: "Cave coopérative viticole", m: "BtoB" },
+      { v: "Abattoir de volailles", m: "BtoB" },
+      { v: "Plateforme logistique de commerce en ligne, 400 personnes", m: "BtoB" },
+      { v: "Cabinet d'architectes de 8 personnes", m: "BtoB" },
+      { v: "Club sportif professionnel de Ligue 2", m: "BtoB" },
+      { v: "Organisateur de festivals en plein air", m: "BtoB" },
+      { v: "Propriétaire de centres commerciaux de périphérie", m: "BtoB" },
+      { v: "Distributeur de matériel agricole", m: "BtoB" },
+      { v: "Boulangerie artisanale à trois points de vente", m: "BtoB" },
+      { v: "Cabinet de radiologie libérale", m: "BtoB" },
+      { v: "Commune de 8 000 habitants, acheteur public", m: "BtoG" },
+      { v: "Service départemental d'incendie et de secours", m: "BtoG" },
+      { v: "Centre hospitalier de 400 lits", m: "BtoG" },
+      { v: "Conseil départemental, direction de l'autonomie", m: "BtoG" },
+      { v: "Rectorat, parc de 300 établissements", m: "BtoG" },
+      { v: "Office public de l'habitat, 12 000 logements", m: "BtoG" },
+      { v: "Syndicat mixte de traitement des déchets", m: "BtoG" },
+      { v: "Port de commerce régional", m: "BtoG" },
+      { v: "Parc naturel régional", m: "BtoG" },
+      { v: "Centre communal d'action sociale d'une ville moyenne", m: "BtoG" }
+    ] },
+    { id: "besoin", titre: "Nature du besoin", sous: "douleur existante ou usage à créer", fixe: true, valeurs: [
+      { v: "Soulager une douleur identifiée, que vous devrez documenter" },
+      { v: "Créer un usage qui n'existe nulle part aujourd'hui" },
+      { v: "Supprimer une étape entière du parcours actuel" },
+      { v: "Rendre accessible à ceux que le prix exclut" },
+      { v: "Rendre désirable une corvée subie" },
+      { v: "Diviser par deux un coût caché que personne ne mesure" },
+      { v: "Anticiper une contrainte réglementaire qui arrive en 2028" },
+      { v: "Faire durer deux fois plus longtemps ce qui existe déjà" },
+      { v: "Réduire de moitié un temps d'attente subi" },
+      { v: "Supprimer un déplacement" },
+      { v: "Rendre utilisable par quelqu'un qui ne sait pas lire" },
+      { v: "Faire tenir l'usage dans une seule main" },
+      { v: "Faire baisser un risque d'accident déjà chiffré" },
+      { v: "Remplacer une compétence rare devenue introuvable" },
+      { v: "Rendre visible une information que tout le monde ignore" },
+      { v: "Faire d'un déchet une ressource vendable" },
+      { v: "Rendre partageable ce qui est aujourd'hui possédé seul" },
+      { v: "Tenir dans les dix minutes dont dispose l'utilisateur" },
+      { v: "Sortir un usage du domicile vers l'espace public" },
+      { v: "Résoudre un problème que le client ne sait pas formuler" },
+      { v: "Diminuer la pénibilité d'un geste répété 500 fois par jour" },
+      { v: "Rendre supportable une attente de plusieurs mois" },
+      { v: "Faire tenir dans un budget contraint ce qui n'y tient pas" },
+      { v: "Remplacer un usage que la loi va interdire" }
+    ] },
+    { id: "forme", titre: "Forme d'innovation", sous: "la case que vous devez tenir", fixe: true, valeurs: [
+      { v: "Bien physique" },
+      { v: "Service pur, sans objet vendu" },
+      { v: "Logiciel ou application" },
+      { v: "Modèle d'affaires : l'objet existe, la façon de le vendre change" },
+      { v: "Innovation architecturale : recomposer des éléments connus" },
+      { v: "Innovation modulaire : modules interchangeables" },
+      { v: "Innovation de procédé rendue visible par le client final" },
+      { v: "Plateforme qui met en relation deux côtés d'un marché" },
+      { v: "Abonnement qui remplace un achat" },
+      { v: "Franchise ou licence de méthode" },
+      { v: "Produit vendu indissociable du service qui l'accompagne" },
+      { v: "Consommable récurrent adossé à un appareil" },
+      { v: "Reconditionnement d'un produit qui existe déjà" },
+      { v: "Marque blanche pour un distributeur" },
+      { v: "Extension de gamme vers le bas du marché" },
+      { v: "Innovation d'usage : même produit, autre façon de s'en servir" },
+      { v: "Innovation de distribution : nouveau point de contact" }
+    ] },
+    { id: "territoire", titre: "Territoire", sous: "votre marché s'arrête à cette frontière", fixe: true, valeurs: [
+      { v: "Rennes Métropole, 43 communes, environ 470 000 habitants" },
+      { v: "Nantes Métropole, 24 communes, environ 680 000 habitants" },
+      { v: "Brest métropole, environ 210 000 habitants" },
+      { v: "Angers Loire Métropole, environ 300 000 habitants" },
+      { v: "Le Mans Métropole, environ 210 000 habitants" },
+      { v: "Caen la Mer, environ 270 000 habitants" },
+      { v: "Lorient Agglomération, environ 200 000 habitants" },
+      { v: "Saint-Nazaire, CARENE, environ 130 000 habitants" },
+      { v: "Golfe du Morbihan Vannes Agglomération" },
+      { v: "Saint-Brieuc Armor Agglomération" },
+      { v: "Quimper Bretagne Occidentale" },
+      { v: "Saint-Malo Agglomération" },
+      { v: "Laval Agglomération" },
+      { v: "Agglomération du Choletais" },
+      { v: "La Roche-sur-Yon Agglomération" },
+      { v: "Cherbourg-en-Cotentin" },
+      { v: "Dinan Agglomération" },
+      { v: "Fougères Agglomération" },
+      { v: "Vitré Communauté" },
+      { v: "Redon Agglomération, à cheval sur trois départements" },
+      { v: "Morlaix Communauté" },
+      { v: "Pontivy Communauté" },
+      { v: "Le Centre Bretagne, Kreiz-Breizh, densité très faible" },
+      { v: "Guingamp-Paimpol Agglomération" },
+      { v: "Le Perche ornais, communes de moins de 1 000 habitants" },
+      { v: "La Mayenne rurale, hors Laval" },
+      { v: "Belle-Île-en-Mer, 5 000 habitants l'hiver, dix fois plus l'été" },
+      { v: "Ouessant" },
+      { v: "L'île d'Yeu" },
+      { v: "La presqu'île guérandaise" },
+      { v: "Le quartier de Maurepas à Rennes, quartier prioritaire" },
+      { v: "Le quartier de Bellevue à Brest, quartier prioritaire" },
+      { v: "Métropole Européenne de Lille" },
+      { v: "Métropole de Lyon" },
+      { v: "Aix-Marseille-Provence" },
+      { v: "Eurométropole de Strasbourg" },
+      { v: "Bordeaux Métropole" },
+      { v: "Clermont Auvergne Métropole" },
+      { v: "Grand Paris, petite couronne" },
+      { v: "La vallée de la Maurienne, accès saisonnier" },
+      { v: "Les Hautes-Pyrénées, hors stations" },
+      { v: "Le Genevois français, zone frontalière" },
+      { v: "Le bassin de Thionville, travailleurs frontaliers du Luxembourg" },
+      { v: "La Guadeloupe" },
+      { v: "La Réunion" },
+      { v: "La Guyane" },
+      { v: "Mayotte" },
+      { v: "Le littoral médocain soumis au recul du trait de côte" },
+      { v: "Le Sénégal" },
+      { v: "La Côte d'Ivoire" },
+      { v: "Une ville moyenne en reconquête de centre-ville, Alençon ou Saint-Lô" }
+    ] },
+    { id: "budget", titre: "Budget de départ", sous: "contrainte dure", fixe: false, valeurs: [
+      { v: "0 euro, uniquement du temps" },
+      { v: "2 000 euros" },
+      { v: "5 000 euros" },
+      { v: "20 000 euros" },
+      { v: "50 000 euros" },
+      { v: "150 000 euros" },
+      { v: "500 000 euros" },
+      { v: "2 millions d'euros" },
+      { v: "Financement public seulement : BPI, région, Europe" },
+      { v: "Précommandes clients seulement" },
+      { v: "Love money, 15 000 euros de la famille" },
+      { v: "Prêt d'honneur de 30 000 euros, remboursable" },
+      { v: "Prix d'un concours étudiant, 8 000 euros" },
+      { v: "1 million, mais validation du comité tous les trimestres" },
+      { v: "Mécénat d'une fondation, usage fléché" },
+      { v: "Autofinancé par une activité de service annexe" },
+      { v: "Matériel donné et bénévolat, aucune trésorerie" }
+    ] },
+    { id: "delai", titre: "Délai de mise sur le marché", sous: "contrainte dure", fixe: false, valeurs: [
+      { v: "3 semaines" },
+      { v: "6 semaines" },
+      { v: "3 mois" },
+      { v: "6 mois" },
+      { v: "12 mois" },
+      { v: "18 mois" },
+      { v: "3 ans" },
+      { v: "5 ans, avec R&D lourde" },
+      { v: "Un salon professionnel dans 4 mois" },
+      { v: "La rentrée scolaire" },
+      { v: "Le début de la saison touristique, mi-juin" },
+      { v: "Avant l'entrée en vigueur d'une norme, dans 9 mois" },
+      { v: "Avant votre concurrent, annoncé pour le printemps" },
+      { v: "Avant la prochaine élection présidentielle" },
+      { v: "Avant la fin de la subvention qui vous finance" }
+    ] },
+    { id: "interdit", titre: "Interdit technique", sous: "contrainte dure", fixe: false, valeurs: [
+      { v: "Aucun écran" },
+      { v: "Aucune connexion internet" },
+      { v: "Aucune application mobile" },
+      { v: "Aucune donnée personnelle collectée" },
+      { v: "Aucune alimentation secteur" },
+      { v: "Aucun plastique vierge" },
+      { v: "Aucun abonnement" },
+      { v: "Aucune pièce fabriquée hors d'Europe" },
+      { v: "Aucun capteur" },
+      { v: "Aucune batterie lithium" },
+      { v: "Aucun recrutement" },
+      { v: "Aucun local supplémentaire" },
+      { v: "Aucune publicité payante" },
+      { v: "Aucune pièce mobile" },
+      { v: "Aucun entretien par un professionnel" },
+      { v: "Aucune notice" },
+      { v: "Aucun mot écrit dans l'interface" },
+      { v: "Aucune installation chez le client" },
+      { v: "Aucun stock" },
+      { v: "Aucune vente en ligne" },
+      { v: "Aucun contact physique avec l'utilisateur" },
+      { v: "Aucun fournisseur unique" },
+      { v: "Aucun matériau neuf" },
+      { v: "Aucune intervention d'un développeur après la livraison" },
+      { v: "Aucune formation de l'utilisateur" }
+    ] },
+    { id: "ressource", titre: "Ressource héritée", sous: "contrainte dure", fixe: false, valeurs: [
+      { v: "Une flotte de 40 camions inutilisée le week-end" },
+      { v: "Un réseau de 300 boutiques en centre-ville" },
+      { v: "Un brevet qui tombe dans le domaine public dans 2 ans" },
+      { v: "Un fichier de 40 000 clients inactifs" },
+      { v: "Une usine à 55 % de charge" },
+      { v: "Une marque très connue, mais vieillie" },
+      { v: "Un entrepôt frigorifique" },
+      { v: "Douze salariés dont la compétence disparaîtra avec eux" },
+      { v: "Un réseau de 900 points relais" },
+      { v: "Quatre hectares de friche industrielle dépolluée" },
+      { v: "Un atelier de mécanique de précision à 40 % de charge" },
+      { v: "Une newsletter de 12 000 abonnés ouverte à 45 %" },
+      { v: "Quatre-vingts bennes à ordures qui ne roulent que le matin" },
+      { v: "Un savoir-faire de soudure sous-marine" },
+      { v: "Une chaîne du froid installée sur trois départements" },
+      { v: "Deux cents salariés qui parlent portugais" },
+      { v: "Un laboratoire accrédité Cofrac" },
+      { v: "Un parking de 600 places vide toutes les nuits" },
+      { v: "Un contrat cadre avec l'État jusqu'en 2029" },
+      { v: "Une image très forte auprès des plus de 60 ans" },
+      { v: "Un catalogue de 3 000 références dormantes" },
+      { v: "Une licence de fréquence radio locale" },
+      { v: "Un réseau de 150 installateurs indépendants fidèles" },
+      { v: "Une flotte de 12 bateaux de pêche immobilisés l'hiver" }
+    ] },
+    { id: "empreinte", titre: "Empreinte imposée", sous: "contrainte dure", fixe: false, valeurs: [
+      { v: "Réparable 10 ans, pièces disponibles" },
+      { v: "Matière déjà en circulation, réemploi" },
+      { v: "Fin de vie entièrement documentée" },
+      { v: "Consommation d'eau nulle en usage" },
+      { v: "Sans emballage" },
+      { v: "Empreinte carbone inférieure à la solution remplacée, chiffres à l'appui" },
+      { v: "Fabriqué à moins de 300 km du lieu d'usage" },
+      { v: "Démontable avec des outils courants" },
+      { v: "Aucun composant électronique collé" },
+      { v: "Compatible avec les filières de recyclage existantes" },
+      { v: "Moins de 5 kilos" },
+      { v: "Sans terres rares" },
+      { v: "Deuxième vie prévue et vendue dès le lancement" },
+      { v: "Bilan carbone publié et vérifié par un tiers" },
+      { v: "Fabrication sans cuisson ni haute température" },
+      { v: "Réparable par l'usager en moins de 20 minutes" },
+      { v: "Aucune artificialisation de sol" }
+    ] },
+    { id: "secteur", titre: "Secteur d'inspiration", sous: "allez chercher loin", fixe: false, valeurs: [
+      { v: "Le funéraire" },
+      { v: "L'aéronautique" },
+      { v: "La pêche hauturière" },
+      { v: "L'esport" },
+      { v: "La viticulture" },
+      { v: "La médecine légale" },
+      { v: "Le cirque" },
+      { v: "La logistique portuaire" },
+      { v: "Le monastère" },
+      { v: "La Formule 1" },
+      { v: "L'élevage caprin" },
+      { v: "La sécurité incendie" },
+      { v: "La spéléologie" },
+      { v: "L'horlogerie" },
+      { v: "La chirurgie vétérinaire" },
+      { v: "Le transport de fonds" },
+      { v: "L'apiculture" },
+      { v: "La poissonnerie" },
+      { v: "Le théâtre de rue" },
+      { v: "La conduite de train" },
+      { v: "L'industrie du luxe" },
+      { v: "La police scientifique" },
+      { v: "Le déneigement" },
+      { v: "L'archéologie préventive" },
+      { v: "Le nucléaire" },
+      { v: "La pêche à pied" },
+      { v: "Le tatouage" },
+      { v: "Le dressage canin" },
+      { v: "La plongée professionnelle" },
+      { v: "Le maraîchage sous serre" },
+      { v: "Le sauvetage en mer" },
+      { v: "La restauration de tableaux" }
+    ] }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, classe, texte) { var e = document.createElement(tag); if (classe) e.className = classe; if (texte) e.textContent = texte; return e; }
+  function hasard(n) { return Math.floor(Math.random() * n); }
+
+  var fixes = ROUES.filter(function (r) { return r.fixe; });
+  var contraintes = ROUES.filter(function (r) { return !r.fixe; });
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var tirage = [], droit = '1', relances = 0, enCours = 0;
+
+  function ecrire(p, valeur) {
+    p.textContent = valeur.v;
+    if (valeur.m) { p.appendChild(document.createTextNode(' ')); p.appendChild(el('span', 'marche', valeur.m)); }
+  }
+
+  function carte(type, titre, sous) {
+    var c = el('article', 'roue ' + (type === 'Contrainte' ? 'rouille' : 'sarcelle'));
+    c.appendChild(el('p', 'type', type));
+    c.appendChild(el('h2', '', titre));
+    c.appendChild(el('p', 'sous', sous));
+    var v = el('div', 'valeur'); v.appendChild(el('p')); c.appendChild(v);
+    return c;
+  }
+
+  function attente() {
+    var nombre = Math.min(+$('nombre').value, cochees().length);
+    $('roues').textContent = '';
+    fixes.forEach(function (r) { ajouter('Roue fixe', r.titre, r.sous); });
+    for (var i = 0; i < nombre; i++) ajouter('Contrainte', 'Surprise', 'tirée parmi les contraintes');
+    function ajouter(a, b, s) { var c = carte(a, b, s); c.classList.add('vide'); c.querySelector('.valeur p').textContent = '?'; $('roues').appendChild(c); }
+  }
+
+  function cochees() {
+    return contraintes.filter(function (r) { return $('c-' + r.id).checked; });
+  }
+
+  function tirer() {
+    var reste = cochees(), n = Math.min(+$('nombre').value, reste.length), roues = fixes.slice();
+    while (n--) roues.push(reste.splice(hasard(reste.length), 1)[0]);
+    droit = $('droit').value; relances = 0;
+    tirage = roues.map(function (r) { return { roue: r, i: hasard(r.valeurs.length) }; });
+    $('texte').hidden = true;
+    $('roues').textContent = '';
+    tirage.forEach(function (t, k) {
+      t.carte = carte(t.roue.fixe ? 'Roue fixe' : 'Contrainte', t.roue.titre, t.roue.sous);
+      if (droit !== '0') {
+        var b = el('button', 'relancer', 'Relancer cette roue'); b.type = 'button';
+        b.setAttribute('aria-label', 'Relancer la roue ' + t.roue.titre);
+        b.addEventListener('click', function () { relancer(t); });
+        t.carte.appendChild(b);
+      }
+      $('roues').appendChild(t.carte);
+      tourner(t, 500 + k * 160);
+    });
+  }
+
+  function relancer(t) {
+    if (enCours || (droit === '1' && relances)) return;
+    relances++;
+    t.i = (t.i + 1 + hasard(t.roue.valeurs.length - 1)) % t.roue.valeurs.length;
+    $('texte').hidden = true;
+    tourner(t, 900);
+  }
+
+  function tourner(t, duree) {
+    var p = t.carte.querySelector('.valeur p'), debut = Date.now();
+    enCours++; actualiser();
+    t.carte.classList.add('tourne');
+    (function pas() {
+      var avance = calme.matches ? 1 : (Date.now() - debut) / duree;
+      if (avance < 1) {
+        ecrire(p, t.roue.valeurs[hasard(t.roue.valeurs.length)]);
+        setTimeout(pas, 45 + avance * avance * 160);
+        return;
+      }
+      ecrire(p, t.roue.valeurs[t.i]);
+      t.carte.classList.remove('tourne');
+      enCours--; actualiser();
+    })();
+  }
+
+  function actualiser() {
+    var epuise = droit === '1' && relances > 0;
+    $('tirer').disabled = $('copier').disabled = enCours > 0;
+    $('tirer').textContent = 'Nouveau tirage';
+    $('copier').hidden = false;
+    document.querySelectorAll('.relancer').forEach(function (b) { b.disabled = enCours > 0; b.hidden = epuise; });
+    $('etat').textContent = enCours ? 'Ça tourne…'
+      : epuise ? 'Relance utilisée. À vous de jouer.'
+      : droit === '1' ? 'Vous pouvez relancer une roue, une seule.'
+      : 'À vous de jouer.';
+  }
+
+  function copier() {
+    var lignes = tirage.map(function (t) {
+      var v = t.roue.valeurs[t.i];
+      return t.roue.titre + ' : ' + v.v + (v.m ? ' (' + v.m + ')' : '');
+    });
+    var texte = 'La roulette des contraintes, mon tirage\n\n' + lignes.join('\n') +
+      '\n\nRoues relancées : ' + relances +
+      '\nhttps://valentincastelli.fr/outils/roulette-des-contraintes.html';
+    function aLaMain() {
+      $('texte').value = texte; $('texte').hidden = false; $('texte').select();
+      $('etat').textContent = 'Copiez le texte ci-dessous.';
+    }
+    if (!navigator.clipboard) return aLaMain();
+    navigator.clipboard.writeText(texte).then(function () { $('etat').textContent = 'Tirage copié. Collez-le où vous voulez.'; }, aLaMain);
+  }
+
+  contraintes.forEach(function (r) {
+    var l = el('label'), c = el('input'); c.type = 'checkbox'; c.id = 'c-' + r.id; c.checked = true;
+    l.appendChild(c); l.appendChild(document.createTextNode(r.titre)); $('choix').appendChild(l);
+  });
+  document.querySelector('.reglages').addEventListener('change', function () { if (!tirage.length) attente(); });
+  $('tirer').addEventListener('click', tirer);
+  $('copier').addEventListener('click', copier);
+  attente();
+})();
+</script>
+</body>
+</html>
