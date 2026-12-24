@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes pages cachées · Valentin Castelli</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="../style.css?v=20261223c">
+  <style>
+    .adresse { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; overflow-wrap: anywhere; user-select: all; }
+    .fil .adresse { margin: 12px 0; }
+    .copier { border: 0; cursor: pointer; background: var(--moutarde); color: var(--chocolat); padding: 9px 18px; border-radius: 999px; font: 600 14px -apple-system, "Helvetica Neue", Arial, sans-serif; }
+    .copier:hover { background: var(--camel); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="logo" href="../index.html">Valentin Castelli</a>
+      <nav>
+        <a href="../articles.html">Articles</a>
+        <a href="../cours.html">Cours</a>
+        <a href="../ressources.html">Ressources</a>
+        <a href="../parcours.html">Parcours</a>
+        <a class="nav-contact" href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sombre entete-page">
+      <div class="wrap">
+        <p class="badge">Pour moi seul</p>
+        <h1>Mes pages cachées</h1>
+        <p class="chapo">Garde l'adresse de cette page pour toi. Pour partager un élément, copie la sienne.</p>
+      </div>
+    </section>
+
+    <section class="clair">
+      <div class="wrap">
+        <!-- Un <li> par page du dossier, la plus récente en premier. -->
+        <ul class="fil">
+          <li>
+            <time datetime="2026-12-24">24 décembre 2026</time>
+            <div>
+              <h3><a href="roulette-des-contraintes.html" target="_blank" rel="noopener">Roulette des contraintes</a></h3>
+              <p>Tirage au sort de six conditions pour chercher une innovation. Version d'origine, aux couleurs de Baker Tilly.</p>
+              <p class="adresse">https://valentincastelli.fr/partage/roulette-des-contraintes.html</p>
+              <button class="copier" type="button">Copier l'adresse</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="wrap">
+      <p>Valentin Castelli, consultant en innovation, stratégie et IA chez Baker Tilly. Site personnel. Les opinions exprimées ici n'engagent que moi et pas mon employeur.</p>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll('.copier').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var a = b.parentNode.querySelector('.adresse');
+        navigator.clipboard.writeText(a.textContent.trim()).then(function () {
+          b.textContent = 'Adresse copiée';
+        }, function () {
+          getSelection().selectAllChildren(a);
+          b.textContent = 'Adresse sélectionnée, fais Cmd + C';
+        });
+        setTimeout(function () { b.textContent = "Copier l'adresse"; }, 2500);
+      });
+    });
+  </script>
+</body>
+</html>
